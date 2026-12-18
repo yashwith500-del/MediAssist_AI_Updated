@@ -1,4 +1,4 @@
-import os, json, time, math, logging, threading
+import os, json, time, math, logging, threading, hmac
 from collections import deque
 from pathlib import Path
 
@@ -95,6 +95,59 @@ def update_hardware_data(data):
         else:
             red_samples.clear(); ir_samples.clear(); sample_counter = 0
             latest_data["spo2_percent"] = None
+
+def _valid_measurement(value, low, high):
+    return _number(value) and low <= value <= high
+
+
+def update_bridge_data(data):
+    """Accept measurements relayed by the Windows USB-to-cloud bridge."""
+    if not isinstance(data, dict):
+        return False
+    if data.get("type") not in (None, "vitals"):
+        return False
+    if "finger_detected" not in data or not isinstance(data.get("finger_detected"), bool):
+        return False
+
+    finger = data["finger_detected"]
+    heart_rate = data.get("heart_rate_bpm", data.get("heart_rate"))
+    spo2 = data.get("spo2_percent", data.get("spo2"))
+    temperature = data.get("sensor_temperature", data.get("temperature"))
+    red = data.get("red")
+    ir = data.get("ir")
+
+    with data_lock:
+        latest_data["serial_connected"] = True
+        latest_data["heart_sensor"] = str(data.get("heart_sensor") or "connected")[:40]
+        latest_data["last_received"] = time.time()
+
+        if not finger:
+            _clear_finger_locked()
+            return True
+
+        latest_data["finger_detected"] = True
+        latest_data["heart_rate_bpm"] = (
+            round(float(heart_rate), 1)
+            if _valid_measurement(heart_rate, 40, 180) else None
+        )
+        latest_data["spo2_percent"] = (
+            round(float(spo2), 1)
+            if _valid_measurement(spo2, 70, 100) else None
+        )
+        latest_data["sensor_temperature"] = (
+            round(float(temperature), 1)
+            if _valid_measurement(temperature, -20, 100) else None
+        )
+        latest_data["red"] = int(red) if _number(red) and red > 0 else None
+        latest_data["ir"] = int(ir) if _number(ir) and ir > 0 else None
+
+        if latest_data["heart_rate_bpm"] is not None:
+            heart_history.append(latest_data["heart_rate_bpm"])
+        if latest_data["spo2_percent"] is not None:
+            spo2_history.append(latest_data["spo2_percent"])
+
+    return True
+
 
 def serial_reader():
     while True:
@@ -194,6 +247,27 @@ def status():
 @app.get("/api/vitals")
 def vitals():
     return jsonify(public_vitals())
+
+
+@app.post("/api/hardware")
+def receive_hardware():
+    """Authenticated endpoint for fresh readings relayed from the local Arduino bridge."""
+    expected_token = os.getenv("HARDWARE_INGEST_TOKEN", "").strip()
+    if not expected_token:
+        return jsonify({"accepted": False, "error": "Hardware ingestion is not configured."}), 503
+
+    supplied = request.headers.get("Authorization", "")
+    prefix = "Bearer "
+    if not supplied.startswith(prefix) or not hmac.compare_digest(supplied[len(prefix):], expected_token):
+        return jsonify({"accepted": False, "error": "Unauthorized hardware sender."}), 401
+
+    payload = request.get_json(silent=True)
+    if not isinstance(payload, dict):
+        return jsonify({"accepted": False, "error": "Expected a JSON object."}), 400
+    if not update_bridge_data(payload):
+        return jsonify({"accepted": False, "error": "Unsupported or incomplete sensor payload."}), 400
+
+    return jsonify({"accepted": True, "data": public_vitals()}), 200
 
 @app.get("/api/clinical-analysis")
 def clinical_analysis():
