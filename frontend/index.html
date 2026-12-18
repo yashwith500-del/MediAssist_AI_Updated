@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05080d">
+    <title>MediAssist AI | Health Intelligence</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="dashboard">
+    <!-- Cinematic intro: the dashboard remains underneath and existing app.js still controls its data. -->
+    <section class="intro-screen" id="intro-screen" aria-label="MediAssist AI introduction">
+        <div class="intro-grid"></div>
+        <div class="intro-glow intro-glow-one"></div>
+        <div class="intro-glow intro-glow-two"></div>
+        <div class="intro-content">
+            <div class="intro-emblem" aria-hidden="true">
+                <span class="emblem-cross">✚</span>
+                <span class="emblem-orbit orbit-one"></span>
+                <span class="emblem-orbit orbit-two"></span>
+            </div>
+            <p class="intro-kicker">NEXT-GENERATION HEALTH INTELLIGENCE</p>
+            <h1>MEDI<span>ASSIST</span> AI</h1>
+            <p class="intro-tagline">YOUR HEALTH. <strong>INTELLIGENCE REDEFINED.</strong></p>
+            <div class="intro-signal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button class="enter-button" id="enter-dashboard" type="button">
+                <span>ENTER DASHBOARD</span><b aria-hidden="true">↗</b>
+            </button>
+            <p class="intro-footnote">AI-POWERED HEALTH MONITORING EXPERIENCE</p>
+        </div>
+        <span class="intro-corner intro-corner-tl"></span>
+        <span class="intro-corner intro-corner-br"></span>
+    </section>
+
+    <header class="top-header">
+        <a class="brand" href="/" aria-label="MediAssist AI home">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h1>MediAssist <span>AI</span></h1>
+                <p>INTELLIGENT HEALTH MONITORING</p>
+            </div>
+        </a>
+        <div class="header-info">
+            <span class="header-live"><i></i> SYSTEM STATUS</span>
+            <span id="server-status" class="status-badge">Connecting...</span>
+            <span id="live-clock">Loading time...</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="welcome-section">
+            <div class="welcome-copy">
+                <span class="eyebrow"><i></i> HEALTH INTELLIGENCE SYSTEM / 01</span>
+                <h2>Understand your body.<br><span>Explore your health data.</span></h2>
+                <p>Monitor vital-sign demonstrations, explore trends and ask the AI assistant for clear, educational explanations.</p>
+                <a class="hero-link" href="#vitals">EXPLORE VITALS <span>↓</span></a>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="hero-ring ring-a"></div>
+                <div class="hero-ring ring-b"></div>
+                <div class="hero-ring ring-c"></div>
+                <div class="hero-core"><span>✚</span></div>
+                <div class="hero-orbit-dot dot-a"></div>
+                <div class="hero-orbit-dot dot-b"></div>
+                <div class="hero-orbit-dot dot-c"></div>
+                <div class="hero-readout readout-top"><small>AI CORE</small><strong>ONLINE</strong></div>
+                <div class="hero-readout readout-bottom"><small>MODE</small><strong>DEMO</strong></div>
+            </div>
+            <div class="hero-bottom-line"><span>MEDICAL DATA INTERFACE</span><span>01 — 03 / VITALS</span></div>
+        </section>
+
+        <section class="section-heading" id="vitals">
+            <div>
+                <span class="section-tag">MONITORING MODULES</span>
+                <h2>Vital signs <span>overview</span></h2>
+                <p>Select a module to explore its reading and demonstration trend.</p>
+            </div>
+            <button id="refresh-button" class="secondary-button" type="button"><span>↻</span> Refresh data</button>
+        </section>
+
+        <section class="dashboard">
+            <a href="/vital/heart-rate" class="vital-link">
+                <article class="vital-card heart-card">
+                    <div class="card-top">
+                        <div class="vital-icon heart">♥</div>
+                        <span class="card-index">MODULE 01 <b>↗</b></span>
+                    </div>
+                    <p class="card-category">CARDIAC MONITORING</p>
+                    <h3>Heart rate</h3>
+                    <div class="vital-value"><span id="heart-rate">100</span><small>BPM</small></div>
+                    <div class="mini-wave heart-wave" aria-hidden="true"><svg viewBox="0 0 260 42" preserveAspectRatio="none"><path d="M0 22 H35 L44 20 L51 22 L59 22 L67 5 L76 37 L85 14 L94 22 H130 L139 20 L146 22 L154 22 L162 5 L171 37 L180 14 L189 22 H260"/></svg></div>
+                    <p class="card-foot">OPEN HEART RATE ANALYSIS <span>→</span></p>
+                </article>
+            </a>
+
+            <a href="/vital/temperature" class="vital-link">
+                <article class="vital-card temperature-card">
+                    <div class="card-top">
+                        <div class="vital-icon temperature">⌁</div>
+                        <span class="card-index">MODULE 02 <b>↗</b></span>
+                    </div>
+                    <p class="card-category">THERMAL MONITORING</p>
+                    <h3>MAX30102 sensor temperature</h3>
+                    <div class="vital-value"><span id="temperature">36.8</span><small>°C</small></div>
+                    <div class="mini-wave temp-wave" aria-hidden="true"><svg viewBox="0 0 260 42" preserveAspectRatio="none"><path d="M0 27 C25 27 25 12 50 12 S75 29 100 29 S125 15 150 15 S175 27 200 27 S225 10 260 10"/></svg></div>
+                    <p class="card-foot">OPEN TEMPERATURE ANALYSIS <span>→</span></p>
+                </article>
+            </a>
+
+            <a href="/vital/spo2" class="vital-link">
+                <article class="vital-card oxygen-card">
+                    <div class="card-top">
+                        <div class="vital-icon oxygen">◉</div>
+                        <span class="card-index">MODULE 03 <b>↗</b></span>
+                    </div>
+                    <p class="card-category">OXYGEN MONITORING</p>
+                    <h3>Blood oxygen</h3>
+                    <div class="vital-value"><span id="spo2">98</span><small>% SpO₂</small></div>
+                    <div class="mini-wave oxygen-wave" aria-hidden="true"><svg viewBox="0 0 260 42" preserveAspectRatio="none"><path d="M0 24 C30 24 30 9 60 9 S90 24 120 24 S150 11 180 11 S210 24 260 24"/></svg></div>
+                    <p class="card-foot">OPEN OXYGEN ANALYSIS <span>→</span></p>
+                </article>
+            </a>
+        </section>
+
+<!-- LIVE WEATHER MODULE -->
+<section class="weather-section" id="weather">
+    <div class="weather-heading">
+        <div>
+            <span class="section-tag">ENVIRONMENTAL MONITORING</span>
+            <h2>Live <span>weather</span></h2>
+            <p>Current outdoor weather conditions for your location.</p>
+        </div>
+        <span id="weather-status">Waiting for location...</span>
+    </div>
+
+    <div class="weather-card">
+        <div class="weather-main">
+            <span class="weather-icon" id="weather-icon">☁</span>
+            <div>
+                <h3 id="weather-city">Detecting location...</h3>
+                <div class="weather-temperature">
+                    <span id="weather-temperature">--</span>
+                    <small>°C</small>
+                </div>
+                <p id="weather-condition">Weather unavailable</p>
+            </div>
+        </div>
+
+        <div class="weather-details">
+            <div>
+                <span>FEELS LIKE</span>
+                <strong id="weather-feels">-- °C</strong>
+            </div>
+            <div>
+                <span>HUMIDITY</span>
+                <strong id="weather-humidity">-- %</strong>
+            </div>
+            <div>
+                <span>WIND SPEED</span>
+                <strong id="weather-wind">-- km/h</strong>
+            </div>
+        </div>
+
+        <div class="weather-location">
+            <input
+                type="text"
+                id="weather-city-input"
+                placeholder="Enter city manually"
+                aria-label="Enter city for weather"
+            >
+            <button type="button" id="weather-search-button">
+                Search city
+            </button>
+            <button type="button" id="weather-location-button">
+                Use my location
+            </button>
+        </div>
+
+        <p id="weather-updated">Weather has not been updated yet.</p>
+    </div>
+</section>
+<!-- END LIVE WEATHER MODULE -->
+
+        <section class="data-notice">
+            <div class="notice-symbol">!</div>
+            <div class="notice-copy">
+                <strong>Hardware monitoring</strong>
+                <p id="data-mode">Waiting for live Arduino readings...</p>
+                <p id="last-updated">Last updated: —</p>
+            </div>
+            <span class="sample-badge">LIVE / WAITING</span>
+        </section>
+
+        <section class="info-strip">
+            <span class="info-icon">ⓘ</span>
+            <p><strong>Prototype limitation:</strong> Heart rate and RED/IR data are read from the connected prototype when available. SpO₂ is an experimental estimate. MAX30102 temperature is chip temperature, not body temperature.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand"><span>✚</span> MEDIASSIST AI</div>
+        <p>Intelligent Health Monitoring &amp; Educational Assistant</p>
+        <p>© 2026 MediAssist AI <i></i> EDUCATIONAL PROTOTYPE</p>
+    </footer>
+
+    <script>
+        (() => {
+            const intro = document.getElementById("intro-screen");
+            const enter = document.getElementById("enter-dashboard");
+            if (!intro || !enter) return;
+            enter.addEventListener("click", () => {
+                intro.classList.add("intro-exit");
+                window.setTimeout(() => intro.remove(), 650);
+            });
+        })();
+    </script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

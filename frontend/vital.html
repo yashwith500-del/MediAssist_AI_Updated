@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#05080d">
+    <title>MediAssist AI | Vital Intelligence</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="vital">
+    <header class="top-header">
+        <a class="brand" href="/" aria-label="Back to MediAssist AI dashboard">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h1>MediAssist <span>AI</span></h1>
+                <p>INTELLIGENT HEALTH MONITORING</p>
+            </div>
+        </a>
+        <div class="header-info">
+            <span class="header-live"><i></i> HEALTH INTELLIGENCE SYSTEM</span>
+            <a class="back-link" href="/">← MAIN DASHBOARD</a>
+            <span id="live-clock">Loading time...</span>
+        </div>
+    </header>
+
+    <main class="container detail-container">
+        <div class="breadcrumb"><a href="/">Dashboard</a><span>/</span><span id="breadcrumb-name">Measurement</span></div>
+
+        <section class="detail-hero">
+            <div>
+                <span class="eyebrow"><i></i> VITAL ANALYSIS / LIVE SENSOR MODE</span>
+                <h2 id="vital-title">Measurement</h2>
+                <p id="vital-subtitle">Explore the current sensor value and available reading history.</p>
+            </div>
+            <span class="sample-badge">LIVE / WAITING</span>
+        </section>
+
+        <section class="detail-grid">
+            <article class="panel current-panel">
+                <p class="panel-label">CURRENT SENSOR READING</p>
+                <div class="detail-value-row">
+                    <span id="detail-value" class="detail-value">—</span>
+                    <span id="detail-unit" class="detail-unit"></span>
+                </div>
+                <p id="reading-description" class="muted">Demonstration value only.</p>
+                <div class="measurement-note">
+                    <strong>MEASUREMENT STATUS</strong>
+                    <span id="measurement-status">Waiting for live sensor data</span>
+                </div>
+            </article>
+
+            <article class="panel chart-panel">
+                <div class="panel-heading">
+                    <div><p class="panel-label">ANALYTICS / TREND MONITORING</p><h3>Reading history</h3></div>
+                    <span class="chart-tag">DEMO GRAPH</span>
+                </div>
+                <div class="chart-wrap"><canvas id="vital-chart" height="220" aria-label="Simulated vital trend chart"></canvas></div>
+                <p class="chart-caption">Trend history contains readings received during this session; no history is shown when unavailable.</p>
+            </article>
+        </section>
+
+        <section class="measurement-guide panel">
+            <div>
+                <p class="panel-label">HARDWARE INTEGRATION MODULE</p>
+                <h3>Measurement information</h3>
+                <p id="measurement-guide-text">The hardware workflow will be added after sensor integration.</p>
+            </div>
+            <div class="duration-chip"><span>Prototype target</span><strong id="duration-target">—</strong></div>
+        </section>
+
+        <section class="assistant-section panel">
+            <div class="assistant-header">
+                <div class="assistant-avatar" aria-hidden="true"><span class="avatar-orbit"></span><span class="avatar-core">✦</span></div>
+                <div>
+                    <span class="eyebrow">MEDIASSIST AI CORE</span>
+                    <h2>3D Voice Health Assistant</h2>
+                    <p>Talk to the assistant or continue using text chat.</p>
+                </div>
+                <span id="ai-status" class="status-badge">Checking AI...</span>
+            </div>
+
+            <div class="assistant-workspace">
+                <aside class="avatar-panel" aria-label="3D assistant and voice controls">
+                    <div class="avatar-panel-top">
+                        <span>HOLOGRAPHIC AVATAR</span>
+                        <span class="avatar-live-indicator"><i></i> <span>READY</span></span>
+                    </div>
+                    <div class="avatar-stage" id="avatar-stage">
+                        <canvas id="avatar-canvas" aria-label="Animated 3D MediAssist avatar"></canvas>
+                        <span class="avatar-stage-code">AI / 3D / LIVE</span>
+                        <span class="avatar-stage-label">MEDIASSIST DIGITAL ASSISTANT</span>
+                    </div>
+                    <div class="voice-controls">
+                        <button type="button" id="voice-toggle-button" class="voice-control-button primary">ENABLE VOICE</button>
+                        <button type="button" id="mic-button" class="voice-control-button">🎙 SPEAK TO AI</button>
+                        <button type="button" id="replay-button" class="voice-control-button">↻ REPLAY ANSWER</button>
+                        <button type="button" id="stop-speaking-button" class="voice-control-button">■ STOP AUDIO</button>
+                    </div>
+                    <p id="voice-status" class="voice-status" aria-live="polite">Voice is off. Enable voice to hear Gemini's replies.</p>
+                    <p class="voice-privacy-note">Microphone input requires your permission. Depending on browser support, speech recognition may process audio through the browser's recognition service. MediAssist sends the recognized text to its backend, not a raw audio recording.</p>
+                </aside>
+
+                <section class="chat-panel" aria-label="Text conversation">
+                    <div class="assistant-context">
+                        <strong>ACTIVE MEASUREMENT CONTEXT</strong>
+                        <span id="assistant-context-text">Loading the selected trial reading...</span>
+                    </div>
+
+                    <div id="chat-messages" class="chat-messages" aria-live="polite">
+                        <div class="bot-message"><strong>MediAssist AI</strong><div class="ai-answer">Initializing the health assistant...</div></div>
+                    </div>
+
+                    <form id="chat-form" class="chat-input">
+                        <input type="text" id="user-question" placeholder="Type your question or use the microphone..." autocomplete="off" maxlength="3000" required>
+                        <button type="submit" id="send-button">SEND ↗</button>
+                    </form>
+                    <p class="medical-disclaimer">Educational prototype only. It cannot diagnose, prescribe or replace professional medical care. SpO₂ is an experimental prototype estimate; MAX30102 temperature is chip temperature, not body temperature.</p>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-brand"><span>✚</span> MEDIASSIST AI</div>
+        <p>Intelligent Health Monitoring &amp; Educational Assistant</p>
+        <p>© 2026 MediAssist AI <i></i> EDUCATIONAL PROTOTYPE</p>
+    </footer>
+
+    <!-- Three.js is loaded as an ES module in avatar.js. -->
+    <script src="/js/app.js"></script>
+    <script type="module" src="/js/avatar.js"></script>
+</body>
+</html>
